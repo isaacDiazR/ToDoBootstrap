@@ -1,0 +1,375 @@
+/* Gaming Theme with Bootstrap Focus */
+:root {
+    /* Gaming Color Palette - Override Bootstrap Variables */
+    --bs-primary: #00ff41;         /* Matrix Green */
+    --bs-secondary: #6c757d;       /* Bootstrap Gray */
+    --bs-success: #00ff41;         /* Green */
+    --bs-info: #00d4ff;           /* Cyan */
+    --bs-warning: #ffff00;        /* Yellow */
+    --bs-danger: #ff1744;         /* Red */
+    --bs-dark: #0a0a0a;           /* Very Dark */
+    --bs-light: #ffffff;          /* White */
+    
+    /* Gaming specific colors */
+    --gaming-orange: #ff6b35;
+    --gaming-cyan: #00d4ff;
+    --gaming-bg: #1a1a1a;
+    --gaming-border: #2a2a2a;
+}
+
+/* Gaming Font - Applied selectively */
+.gaming-font {
+    font-family: 'Orbitron', monospace !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Body with gaming background */
+body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* Subtle background pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(0, 255, 65, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+    background-size: 60px 60px, 40px 40px;
+    opacity: 0.3;
+    z-index: -1;
+    animation: backgroundMove 30s linear infinite;
+}
+
+@keyframes backgroundMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+}
+
+/* Bootstrap Component Overrides */
+
+/* Navbar Enhancements */
+.navbar-dark {
+    background: linear-gradient(90deg, var(--bs-dark), #2a2a2a) !important;
+    box-shadow: 0 2px 10px rgba(0, 255, 65, 0.3);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px currentColor;
+}
+
+/* Card Enhancements */
+.card {
+    background: linear-gradient(145deg, var(--gaming-bg), #2a2a2a) !important;
+    border: 2px solid var(--gaming-border) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 255, 65, 0.2);
+    border-color: var(--bs-success) !important;
+}
+
+.card-header {
+    border-bottom: 2px solid var(--gaming-border) !important;
+    font-weight: 600;
+}
+
+/* Button Gaming Enhancements */
+.btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-width: 2px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-success {
+    background: linear-gradient(45deg, var(--bs-success), #00cc33) !important;
+    border-color: var(--bs-success) !important;
+    color: #000 !important;
+    font-weight: 700;
+}
+
+.btn-success:hover {
+    background: var(--bs-success) !important;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+    color: #000 !important;
+}
+
+.btn-outline-info {
+    border-color: var(--gaming-cyan) !important;
+    color: var(--gaming-cyan) !important;
+}
+
+.btn-outline-info:hover {
+    background: var(--gaming-cyan) !important;
+    color: #000 !important;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.btn-outline-warning {
+    border-color: var(--bs-warning) !important;
+    color: var(--bs-warning) !important;
+}
+
+.btn-outline-warning:hover {
+    background: var(--bs-warning) !important;
+    color: #000 !important;
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.5);
+}
+
+/* Form Control Gaming Style */
+.form-control, .form-select {
+    background: #2a2a2a !important;
+    border: 2px solid var(--gaming-border) !important;
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+.form-control:focus, .form-select:focus {
+    background: #333333 !important;
+    border-color: var(--bs-success) !important;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.3) !important;
+    color: #ffffff !important;
+}
+
+.form-label {
+    color: #cccccc !important;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Alert Gaming Style */
+.alert-info {
+    background: linear-gradient(45deg, rgba(0, 212, 255, 0.1), rgba(0, 212, 255, 0.2)) !important;
+    border: 2px solid var(--gaming-cyan) !important;
+    color: var(--gaming-cyan) !important;
+    border-radius: 8px;
+}
+
+/* Badge Gaming Style */
+.badge {
+    font-size: 0.9em;
+    padding: 0.5em 0.8em;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.badge.bg-info {
+    background: var(--gaming-cyan) !important;
+    color: #000 !important;
+}
+
+.badge.bg-success {
+    background: var(--bs-success) !important;
+    color: #000 !important;
+}
+
+/* Modal Gaming Enhancements */
+.modal-content {
+    border: 2px solid var(--bs-success) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header.bg-success {
+    background: linear-gradient(45deg, var(--bs-success), #00cc33) !important;
+}
+
+.modal-header.bg-info {
+    background: linear-gradient(45deg, var(--gaming-cyan), #0099cc) !important;
+}
+
+/* Progress Bar Gaming Style */
+.progress {
+    background: #2a2a2a !important;
+    border: 1px solid var(--gaming-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(45deg, var(--bs-success), #00cc33) !important;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Spinner Gaming Style */
+.spinner-border {
+    border-width: 4px;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+/* Form Check Gaming Style */
+.form-check-input:checked {
+    background-color: var(--bs-success) !important;
+    border-color: var(--bs-success) !important;
+}
+
+.form-check-input:focus {
+    border-color: var(--bs-success) !important;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3) !important;
+}
+
+/* Toast Gaming Style */
+.toast {
+    background: var(--gaming-bg) !important;
+    border: 2px solid var(--gaming-border) !important;
+    color: #ffffff !important;
+}
+
+.toast.bg-success {
+    border-color: var(--bs-success) !important;
+}
+
+.toast.bg-danger {
+    border-color: var(--bs-danger) !important;
+}
+
+.toast.bg-info {
+    border-color: var(--gaming-cyan) !important;
+}
+
+/* Quest Card Custom Styles (Bootstrap Cards) */
+.quest-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.quest-card.completed {
+    opacity: 0.8;
+}
+
+.quest-card.completed::after {
+    content: '✅ COMPLETED';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--bs-success);
+    color: #000;
+    padding: 4px 8px;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.priority-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.priority-1 {
+    background: var(--bs-warning);
+    color: #000;
+}
+
+.priority-2 {
+    background: var(--gaming-orange);
+    color: #fff;
+}
+
+.priority-3 {
+    background: var(--bs-danger);
+    color: #fff;
+}
+
+/* Responsive Gaming Enhancements */
+@media (max-width: 768px) {
+    .gaming-font {
+        font-size: 1.2rem;
+    }
+    
+    .btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+}
+
+/* Loading Animation */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #666;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: var(--gaming-cyan);
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+/* Scrollbar Gaming Style */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bs-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gaming-cyan);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-success);
+}

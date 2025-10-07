@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming TODOs - Gestor de Misiones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Bootstrap Loading Spinner -->
+    <div id="loadingScreen" class="d-flex justify-content-center align-items-center position-fixed w-100 h-100 bg-dark">
+        <div class="text-center">
+            <div class="spinner-border text-success mb-3" style="width: 4rem; height: 4rem;" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <h2 class="text-success fw-bold gaming-font">GESTOR DE MISIONES</h2>
+            <div class="progress mt-3" style="width: 300px;">
+                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%"></div>
+            </div>
+            <p class="text-light mt-2">Cargando tus misiones gaming...</p>
+        </div>
+    </div>
+
+    <!-- Main Game Interface -->
+    <div id="gameInterface" class="d-none">
+        <!-- Bootstrap Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-success">
+            <div class="container-fluid">
+                <a class="navbar-brand gaming-font text-success" href="#">
+                    <i class="bi bi-controller me-2"></i>
+                    GESTOR DE MISIONES
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <span class="navbar-text text-info me-3">
+                                <i class="bi bi-list-task me-1"></i>
+                                Total: <span id="totalQuests" class="badge bg-info">0</span>
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <span class="navbar-text text-success">
+                                <i class="bi bi-check-circle me-1"></i>
+                                Completadas: <span id="completedQuests" class="badge bg-success">0</span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container-fluid py-4">
+            <!-- Bootstrap Alert for Instructions -->
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>¡Bienvenido al Gestor de Misiones!</strong> Crea, gestiona y completa tus misiones gaming.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Bootstrap Control Panel -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card bg-dark border-secondary">
+                        <div class="card-header bg-secondary">
+                            <h5 class="card-title text-white mb-0">
+                                <i class="bi bi-gear me-2"></i>Panel de Control
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-2">
+                                    <button class="btn btn-success w-100" onclick="showCreateModal()">
+                                        <i class="bi bi-plus-circle me-1"></i>
+                                        Nueva Misión
+                                    </button>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-outline-info w-100" onclick="refreshQuests()">
+                                        <i class="bi bi-arrow-clockwise me-1"></i>
+                                        Actualizar
+                                    </button>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="priorityFilter" class="form-label text-light">Filtrar Prioridad</label>
+                                    <select id="priorityFilter" class="form-select" onchange="filterQuests()">
+                                        <option value="">Todas las Prioridades</option>
+                                        <option value="1">🟡 Prioridad Baja</option>
+                                        <option value="2">🟠 Prioridad Media</option>
+                                        <option value="3">🔴 Prioridad Alta</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="statusFilter" class="form-label text-light">Filtrar Estado</label>
+                                    <select id="statusFilter" class="form-select" onchange="filterQuests()">
+                                        <option value="">Todos los Estados</option>
+                                        <option value="false">⏳ Pendientes</option>
+                                        <option value="true">✅ Completadas</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-outline-warning w-100" onclick="showStats()">
+                                        <i class="bi bi-bar-chart me-1"></i>
+                                        Estadísticas
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bootstrap Quests Grid -->
+            <div class="row">
+                <div class="col-12">
+                    <div id="questsContainer" class="row g-3">
+                        <!-- Las misiones se cargarán aquí como Bootstrap cards -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap Create/Edit Quest Modal -->
+    <div class="modal fade" id="questModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-success">
+                <div class="modal-header bg-success">
+                    <h5 class="modal-title text-dark fw-bold" id="questModalTitle">
+                        <i class="bi bi-plus-circle me-2"></i>Nueva Misión
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="questForm">
+                        <input type="hidden" id="questId">
+                        
+                        <div class="mb-3">
+                            <label for="questTitle" class="form-label text-light">
+                                <i class="bi bi-card-text me-1"></i>Título de la Misión
+                            </label>
+                            <input type="text" class="form-control" id="questTitle" required maxlength="100" 
+                                   placeholder="Ingresa el título de tu misión...">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="questDescription" class="form-label text-light">
+                                <i class="bi bi-card-list me-1"></i>Descripción de la Misión
+                            </label>
+                            <textarea class="form-control" id="questDescription" rows="3" maxlength="500" 
+                                      placeholder="Describe tu misión..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="questPriority" class="form-label text-light">
+                                <i class="bi bi-exclamation-triangle me-1"></i>Nivel de Prioridad
+                            </label>
+                            <select class="form-select" id="questPriority" required>
+                                <option value="1">🟡 Prioridad Baja - Misión Secundaria</option>
+                                <option value="2">🟠 Prioridad Media - Misión Principal</option>
+                                <option value="3">🔴 Prioridad Alta - Batalla de Jefe</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="questCompleted">
+                            <label class="form-check-label text-light" for="questCompleted">
+                                <i class="bi bi-check-circle me-1"></i>Misión Completada
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="saveQuest()">
+                        <i class="bi bi-save me-1"></i>Guardar Misión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap View Quest Modal -->
+    <div class="modal fade" id="viewQuestModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark border-info">
+                <div class="modal-header bg-info">
+                    <h5 class="modal-title text-dark fw-bold">
+                        <i class="bi bi-eye me-2"></i>Detalles de la Misión
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="questDetails">
+                        <!-- Los detalles de la misión se cargarán aquí -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-arrow-left me-1"></i>Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer">
+        <!-- Toasts will be dynamically added here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
